@@ -39,7 +39,7 @@ public class Cliente{
     @NotBlank
     @Email
     @Column(name = "email", length = 100, nullable = false, unique = true)
-    private String mail;
+    private String email;
     
     @Column(name = "direccion", length = 150)
     private String direccion;
