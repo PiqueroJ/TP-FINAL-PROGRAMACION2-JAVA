@@ -54,7 +54,7 @@ public class ClienteService {
         return clienteRepository.save(existente);
     }
     
-    @Transactional(readOnly = true)
+    @Transactional
     public void eliminarPorId(Integer id){
        clienteRepository.delete(buscarPorId(id));
     }

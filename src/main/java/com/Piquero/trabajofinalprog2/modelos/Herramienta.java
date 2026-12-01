@@ -7,6 +7,7 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -46,7 +47,7 @@ public class Herramienta {
     @NotNull
     @DecimalMin(value = "0.0" , inclusive = false)
     @Column(name = "Precia_Por_Dia", nullable = false, precision = 10, scale = 2)
-    private float precioDia;
+    private BigDecimal precioDia;
     
     @NotNull
     @Min(0)

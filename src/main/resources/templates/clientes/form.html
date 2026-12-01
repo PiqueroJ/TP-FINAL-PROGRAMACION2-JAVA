@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Cliente</title></head>
+<body>
+  <h1>Cliente</h1>
+
+    <form th:action="@{/clientes/guardar}" th:object="${cliente}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <div th:if="${#fields.hasGlobalErrors()}" style="color:red">
+      <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+    </div>
+
+    <p>Nombre: <input type="text" th:field="*{nombre}">
+    <span th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" style="color:red"></span></p>
+    
+    <p>Apellido: <input type="text" th:field="*{apellido}">
+       <span th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}" style="color:red"></span></p>
+    
+    <p>Razón social: <input type="text" th:field="*{razonSocial}"></p>
+    <p>CUIL: <input type="text" th:field="*{cuil}">
+        
+       <span th:if="${#fields.hasErrors('cuil')}" th:errors="*{cuil}" style="color:red"></span></p>
+    <p>Teléfono: <input type="text" th:field="*{telefono}"></p>
+    
+    <p>Email: <input type="text" th:field="*{email}">
+       <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:red"></span></p>
+    
+    <p>Dirección: <input type="text" th:field="*{direccion}"></p>
+    <p>Tipo de cliente: <input type="text" th:field="*{tipoCliente}">
+       <span th:if="${#fields.hasErrors('tipoCliente')}" th:errors="*{tipoCliente}" style="color:red"></span></p>
+
+    <button type="submit">Guardar</button>
+    <a th:href="@{/clientes}">Cancelar</a>
+  </form>
+</body>
+</html>
