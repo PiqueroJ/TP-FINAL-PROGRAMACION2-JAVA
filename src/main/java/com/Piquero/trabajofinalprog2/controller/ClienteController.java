@@ -24,7 +24,14 @@ public class ClienteController {
         this.clienteService = clienteService;
     }
     
+    
     @GetMapping
+    public String inicio(Model model){
+        return "clientes/inicio";
+    }
+            
+            
+    @GetMapping("/lista")
     public String listar(Model model){
         model.addAttribute(
                 "clientes",
@@ -63,7 +70,7 @@ public class ClienteController {
             return "clientes/form";
         }
         redirect.addFlashAttribute("mensaje", "Cliente guardado correctamente");
-        return "redirect:/clientes";
+        return "redirect:/clientes/lista";
     }
 
     @PostMapping("/{id}/eliminar")
@@ -75,7 +82,7 @@ public class ClienteController {
             redirect.addFlashAttribute("error",
                 "No se puede eliminar: el cliente tiene préstamos asociados");
         }
-        return "redirect:/clientes";
+        return "redirect:/clientes/lista";
     }
     
 }
