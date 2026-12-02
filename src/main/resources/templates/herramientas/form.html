@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html>
+<head><meta charset="UTF-8"><title>FormularioH</title></head>
+    <body>
+        <h1>Herramienta</h1>
+        
+         <form th:action="@{/herramientas/guardar}" th:object="${herramienta}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <div th:if="${#fields.hasGlobalErrors()}" style="color:red">
+      <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+    </div>
+    
+    <p>Nombre: 
+        <input type="text" th:field="*{nombre}">
+    <span th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" style="color:red"></span></p>
+    
+    <p>Descripcion: 
+        <input type="text" th:field="*{descripcion}">
+    <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" style="color:red"></span></p>
+    
+    <p>Marca: 
+        <input type="text" th:field="*{marca}">
+    <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" style="color:red"></span></p>
+    
+    <p>Modelo: 
+        <input type="text" th:field="*{modelo}">
+    <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" style="color:red"></span></p>
+    
+    <p>Cantidad:
+        <input type="number" th:field="*{cantidad}" min="0" step="1">
+        <span th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}" style="color:red"></span>
+    </p>
+    
+    <p>Precio por día:
+        <input type="number" th:field="*{precioDia}" min="0" step="0.01">
+        <span th:if="${#fields.hasErrors('precioDia')}" th:errors="*{precioDia}" style="color:red"></span>
+    </p>
+    
+     <p>Categoría:
+        <select th:field="*{categoria}">
+            <option value="">-- Seleccione --</option>
+            <option th:each="c : ${categorias}"
+                    th:value="${c}"
+                    th:text="${c}"></option>
+        </select>
+        <span th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}" style="color:red"></span>
+    </p>
+    
+     <p>Estado:
+        <select th:field="*{estado}">
+            <option value="">-- Seleccione --</option>
+            <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option>
+        </select>
+        <span th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}" style="color:red"></span>
+    </p>
+    
+    <button type="submit">Guardar</button>
+    <a th:href="@{/herramientas}">Cancelar</a>
+         </form>    
+    </body>
+</html>

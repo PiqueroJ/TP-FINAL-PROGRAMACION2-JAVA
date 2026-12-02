@@ -2,6 +2,7 @@ package com.Piquero.trabajofinalprog2.service;
 
 import com.Piquero.trabajofinalprog2.modelos.Herramienta;
 import com.Piquero.trabajofinalprog2.repository.HerramientaRepository;
+import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +20,11 @@ public class HerramientaService {
     public Herramienta registrar(Herramienta herramienta){
     
         return herramientaRepository.save(herramienta);
+    }
+    
+    @Transactional(readOnly = true)
+    public List<Herramienta> listar() {
+        return herramientaRepository.findAll();
     }
     
      @Transactional(readOnly = true)
@@ -42,7 +48,7 @@ public class HerramientaService {
         return herramientaRepository.save(existente);
     }
     
-    @Transactional(readOnly = true)
+    @Transactional
     public void eliminarPorId(Integer id){
         herramientaRepository.delete(buscarPorId(id));
     }

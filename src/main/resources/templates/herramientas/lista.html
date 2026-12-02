@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html>
+    <head>
+        <title>Herramientas</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h1>Lista de Herramientas</h1>
+        
+        <p th:if="${mensaje}" th:text="${mensaje}"></p>
+        <p th:if="${error}" th:text="${error}" style="color:red"></p>
+        
+        <table border="1">
+        <tr>
+            <th>ID</th><th>Nombre</th><th>cantidad</th><th>Descripcion</th><th>Categoria</th><th>Marca</th><th>Modelo</th><th>Precio por dia</th><th>Categoria</th><th>Estado</th>
+        </tr>
+        <tr th:each="h : ${herramientas}">
+            <td th:text="${h.id}"></td>
+            <td th:text="${h.nombre}"></td>
+            <td th:text="${h.cantidad}"></td>
+            <td th:text="${h.descripcion}"></td>
+            <td th:text="${h.marca}"></td>
+            <td th:text="${h.modelo}"></td>
+            <td th:text="${h.precioDia}"></td>
+            <td th:text="${h.categoria}"></td>
+            <td th:text="${h.estado}"></td>
+            <td>
+                <a th:href="@{/herramientas/{id}/editar(id=${h.id})}">Editar</a>
+                <form th:action="@{/herramientas/{id}/eliminar(id=${h.id})}" method="post" style="display:inline">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <a th:href="@{/herramientas}">Volver al menu de herramientas</a>
+    </body>
+</html>
