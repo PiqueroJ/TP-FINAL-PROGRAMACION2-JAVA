@@ -2,6 +2,7 @@ package com.Piquero.trabajofinalprog2.service;
 
 import com.Piquero.trabajofinalprog2.modelos.Herramienta;
 import com.Piquero.trabajofinalprog2.repository.HerramientaRepository;
+import com.Piquero.trabajofinalprog2.utilidades.EstadoHerramientas;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,6 +20,7 @@ public class HerramientaService {
     @Transactional 
     public Herramienta registrar(Herramienta herramienta){
     
+        herramienta.setEstado(EstadoHerramientas.Disponible);
         return herramientaRepository.save(herramienta);
     }
     

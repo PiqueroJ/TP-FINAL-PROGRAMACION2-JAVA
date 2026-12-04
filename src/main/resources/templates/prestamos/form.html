@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>FormularioP</title></head>
+    <body>
+        <h1>Prestamo</h1>
+        
+    <form th:action="@{/prestamos/guardar}" th:object="${prestamo}" method="post">
+    <input type="hidden" th:field="*{idPrestamo}">
+
+    <div th:if="${#fields.hasGlobalErrors()}" style="color:red">
+      <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+    </div>
+    
+        <p>Cliente:
+            <select th:field="*{cliente.id}">
+                <option value="">Seleccione</option>
+                <option th:each="c : ${clientes}"
+                        th:value="${c.id}"
+                        th:text="${c.apellido + ', ' + c.nombre}"></option>
+            </select>
+        </p>
+        
+        <p>Fecha de inicio:
+            <input type="date" th:field="*{fechaPrestamo}">
+            <span th:if="${#fields.hasErrors('fechaPrestamo')}" th:errors="*{fechaPrestamo}" style="color:red"></span>
+        </p>
+        
+        <p>Cantidad de días:
+            <input type="number" th:field="*{cantidadDias}" min="1" step="1">
+            <span th:if="${#fields.hasErrors('cantidadDias')}" th:errors="*{cantidadDias}" style="color:red"></span>
+        </p>
+        
+        <h2>Herramientas</h2>
+        <table border="1">
+            <tr><th>Herramienta</th><th>Cantidad</th></tr>
+            <tr th:each="item, st : *{items}">
+                <td>
+                    <select th:field="*{items[__${st.index}__].herramienta.id}">
+                        <option value="">-- Ninguna --</option>
+                        <option th:each="h : ${herramientas}"
+                                th:value="${h.id}"
+                                th:text="${h.nombre + ' (disponibles: ' + h.cantidad + ')'}"></option>
+                    </select>
+                </td>
+                <td>
+                    <input type="number" th:field="*{items[__${st.index}__].cantidad}" min="1" step="1">
+                </td>
+            </tr>
+        </table>
+    
+        <button type="submit">Registrar préstamo</button>
+        <a th:href="@{/prestamos}">Cancelar</a>
+    </form>
+    </body>
+</html>

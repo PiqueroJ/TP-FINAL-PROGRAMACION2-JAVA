@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html>
+    <head>
+        <title>Menu Prestamo</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h1>Prestamo</h1>
+        
+        <p th:if="${mensaje}" th:text="${mensaje}"></p>
+        <p th:if="${error}" th:text="${error}" style="color:red"></p>
+        
+        <a th:href="@{/prestamos/nuevo}">Nuevo prestamo</a>
+        
+        <a th:href="@{/prestamos/devolver}">Devolver Prestamo</a>
+        
+        <a th:href="@{/prestamos/lista}">Ver Prestamos</a>
+         
+        <a th:href="@{/inicial}">Volver al inicio</a>
+    </body>
+</html>

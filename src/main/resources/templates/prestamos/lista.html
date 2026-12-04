@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h1>Lista de Prestamos</h1>
+        
+        <p th:if="${mensaje}" th:text="${mensaje}"></p>
+        <p th:if="${error}" th:text="${error}" style="color:red"></p>
+        
+        <table border="1">
+        <tr>
+            <th>ID</th><th>Cliente</th><th>Herramientas</th><th>Fecha de inicio</th><th>Dias</th><th>Devolucion prevista</th><th>Devolucion Real</th><th>importe total</th><th>Estado</th><th>Acciones</th>
+        </tr>
+        <tr th:each="p : ${prestamos}">
+            <td th:text="${p.idPrestamo}"></td>
+            <td th:text="${p.cliente.apellido + ', ' + p.cliente.nombre}"></td>
+            <td>
+                <ul>
+                    <li th:each="i : ${p.items}"
+                        th:text="${i.cantidad + ' x ' + i.herramienta.nombre}"></li>
+                </ul>
+            </td>
+            <td th:text="${#temporals.format(p.fechaPrestamo, 'dd/MM/yyyy')}"></td>
+            <td th:text="${p.cantidadDias}"></td>
+            <td th:text="${#temporals.format(p.fechaPrevista, 'dd/MM/yyyy')}"></td>
+            <td th:text="${p.fechaReal != null} ? ${#temporals.format(p.fechaReal, 'dd/MM/yyyy')} : '-'"></td>
+            <td th:text="${'$ ' + #numbers.formatDecimal(p.importeTotal, 1, 'POINT', 2, 'COMMA')}"></td>
+            <td th:text="${p.estado}"></td>
+            <td>
+                <form th:if="${p.estado.name() != 'DEVUELTO'}"
+                      th:action="@{/prestamos/{id}/devolver(id=${p.idPrestamo})}"
+                      method="post">
+                    <button type="submit">Devolver</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <a th:href="@{/prestamos}">Volver al menu de prestamos</a>
+    </body>
+</html>
