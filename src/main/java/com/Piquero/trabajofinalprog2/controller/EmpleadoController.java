@@ -26,10 +26,10 @@ public class EmpleadoController {
     
     @GetMapping
     public String inicio(Model model){
-        return "empleados/inicioEmpleados";
+        return "empleados/menuEmpleados";
     }
                        
-    @GetMapping("/lista")
+    @GetMapping("/listaEmpleados")
     public String listar(Model model){
         model.addAttribute(
                 "empleados",
@@ -55,7 +55,7 @@ public class EmpleadoController {
                           BindingResult result,
                           RedirectAttributes redirect) {
         if (result.hasErrors()) {
-            return "clientes/formEmpleados";
+            return "empleados/formEmpleados";
         }
         try {
             if (empleado.getIdempleado() == null) {
@@ -67,8 +67,8 @@ public class EmpleadoController {
             result.reject("error", e.getMessage());   // error de negocio (duplicados)
             return "empleados/formEmpleados";
         }
-        redirect.addFlashAttribute("mensaje", "Cliente guardado correctamente");
-        return "redirect:/empleados/listaEmpleados";
+        redirect.addFlashAttribute("mensaje", "Empleado guardado correctamente");
+        return "redirect:/empleados";
     }
 
     @PostMapping("/{id}/eliminar")

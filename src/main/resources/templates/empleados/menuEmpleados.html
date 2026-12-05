@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Menu empleados</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <<h1>Empleados</h1>
+        <p th:if="${mensaje}" th:text="${mensaje}"></p>
+        <p th:if="${error}" th:text="${error}" style="color:red"></p>
+        
+         <a th:href="@{/empleados/nuevo}">Nuevo empleado</a>
+         
+         <a th:href="@{/empleados/listaEmpleados}">Ver empleados</a>
+         
+         <a th:href="@{/inicial}">Volver al inicio</a>
+    </body>
+</html>

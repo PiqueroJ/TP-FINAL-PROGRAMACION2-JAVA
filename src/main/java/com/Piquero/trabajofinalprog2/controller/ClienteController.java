@@ -70,7 +70,7 @@ public class ClienteController {
             return "clientes/form";
         }
         redirect.addFlashAttribute("mensaje", "Cliente guardado correctamente");
-        return "redirect:/clientes/lista";
+        return "redirect:/clientes";
     }
 
     @PostMapping("/{id}/eliminar")

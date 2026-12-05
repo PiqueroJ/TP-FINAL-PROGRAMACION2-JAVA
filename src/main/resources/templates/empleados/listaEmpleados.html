@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h1>Lista de Empleados</h1>
+
+    <p th:if="${mensaje}" th:text="${mensaje}"></p>
+    <p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+    <table border="1">
+        <tr>
+            <th>ID</th><th>Nombre</th><th>Apellido</th><th>CUIL</th><th>Telefono</th><th>Email</th><th>Acciones</th>
+        </tr>
+        <tr th:each="e : ${empleados}">
+            <td th:text="${e.idempleado}"></td>
+            <td th:text="${e.nombre}"></td>
+            <td th:text="${e.apellido}"></td>
+            <td th:text="${e.cuil}"></td>
+            <td th:text="${e.telefono}"></td>
+            <td th:text="${e.email}"></td>
+            <td>
+                <a th:href="@{/empleados/{id}/editar(id=${e.idempleado})}">Editar</a>
+                <form th:action="@{/empleados/{id}/eliminar(id=${e.idempleado})}" method="post" style="display:inline">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <a th:href="@{/empleados}">Volver al menú de empleados</a>
+    </body>
+</html>

@@ -71,7 +71,7 @@ public class PrestamoController {
         try {
             prestamoService.registrarPrestamo(prestamo);
             redirect.addFlashAttribute("mensaje", "Préstamo registrado correctamente");
-            return "redirect:/prestamos/lista";
+            return "redirect:/prestamos";
         } catch (IllegalArgumentException e) {
             result.reject("error", e.getMessage());
         }
