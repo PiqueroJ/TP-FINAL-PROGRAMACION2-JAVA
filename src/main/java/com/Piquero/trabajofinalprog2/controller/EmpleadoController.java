@@ -2,6 +2,7 @@ package com.Piquero.trabajofinalprog2.controller;
 
 import com.Piquero.trabajofinalprog2.modelos.Empleado;
 import com.Piquero.trabajofinalprog2.service.EmpleadoService;
+import com.Piquero.trabajofinalprog2.utilidades.Rol;
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
@@ -58,10 +59,10 @@ public class EmpleadoController {
             return "empleados/formEmpleados";
         }
         try {
-            if (empleado.getIdempleado() == null) {
+            if (empleado.getIdEmpleado() == null) {
                 empleadoService.registrar(empleado);
             } else {
-                empleadoService.modificar(empleado.getIdempleado(), empleado);
+                empleadoService.modificar(empleado.getIdEmpleado(), empleado);
             }
         } catch (IllegalArgumentException e) {
             result.reject("error", e.getMessage());   // error de negocio (duplicados)
@@ -77,4 +78,10 @@ public class EmpleadoController {
             redirect.addFlashAttribute("mensaje", "Empleado eliminado");
             return "redirect:/empleados/listaEmpleados";
     }
+    
+    @ModelAttribute("roles")
+    public Rol[] roles() {
+    return Rol.values();
+    }
+    
 }

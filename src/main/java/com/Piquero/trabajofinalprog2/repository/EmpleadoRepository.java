@@ -10,4 +10,8 @@ public interface EmpleadoRepository extends JpaRepository<Empleado, Integer>{
     
     boolean existsByCuil(String cuil);
     boolean existsByEmail(String email);
+    
+    Optional<Empleado> findByUsername(String username);
+    boolean existsByUsername(String username);
+
 }

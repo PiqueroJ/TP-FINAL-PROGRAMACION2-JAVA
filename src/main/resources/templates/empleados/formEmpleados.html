@@ -9,7 +9,7 @@
         <h1>Empleado</h1>
 
     <form th:action="@{/empleados/guardar}" th:object="${empleado}" method="post">
-    <input type="hidden" th:field="*{idempleado}">
+    <input type="hidden" th:field="*{idEmpleado}">
 
     <div th:if="${#fields.hasGlobalErrors()}" style="color:red">
       <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
@@ -29,7 +29,16 @@
     <p>Email: <input type="text" th:field="*{email}">
        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:red"></span></p>
     
-
+        <p>Usuario:
+            <input type="text" th:field="*{username}" autocomplete="off">
+            <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" style="color:red"></span>
+        </p>
+    
+    <p>Contrasenia: 
+        <input type="text" th:field="*{password}">
+        <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color:red"></span></p>
+    
+    
     <button type="submit">Guardar</button>
     <a th:href="@{/empleados}">Cancelar</a>
   </form>

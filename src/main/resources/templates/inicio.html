@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <head>
         <title>Menu Admin</title>
         <meta charset="UTF-8">
@@ -10,13 +11,22 @@
         <p th:if="${mensaje}" th:text="${mensaje}"></p>
         <p th:if="${error}" th:text="${error}" style="color:red"></p>
         
+        <p>Usuario: <span sec:authentication="name"></span></p>
+        
+        <p>Seleccione el campo que quiera revisar: </p>
+        
         <a th:href="@{/clientes}">Clientes</a>
         
         <a th:href="@{/herramientas}">Herramientas</a>
         
         <a th:href="@{/prestamos}">Prestamos</a>
         
+        <li sec:authorize="hasRole('ADMINISTRADOR')">
         <a th:href="@{/empleados}">Empleados</a>
+        </li>
         
+        <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar sesión</button>
+        </form>
     </body>
 </html>

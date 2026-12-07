@@ -2,7 +2,9 @@ package com.Piquero.trabajofinalprog2.service;
 
 import com.Piquero.trabajofinalprog2.modelos.Empleado;
 import com.Piquero.trabajofinalprog2.repository.EmpleadoRepository;
+import com.Piquero.trabajofinalprog2.utilidades.Rol;
 import java.util.List;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,22 +13,35 @@ import org.springframework.transaction.annotation.Transactional;
 public class EmpleadoService{
     
     private final EmpleadoRepository empleadoRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public EmpleadoService(EmpleadoRepository empleadoRepository) {
+    public EmpleadoService(EmpleadoRepository empleadoRepository, PasswordEncoder passwordEncoder) {
         this.empleadoRepository = empleadoRepository;
+        this.passwordEncoder = passwordEncoder;
     }
+
+    
     
    @Transactional 
-    public Empleado registrar(Empleado cliente) {
+    public Empleado registrar(Empleado empleado) {
           
-      if(empleadoRepository.existsByCuil(cliente.getCuil())) {
+      if(empleadoRepository.existsByCuil(empleado.getCuil())) {
             throw new IllegalArgumentException("Ya existe un empleado con ese CUIL");
         }
-        if (empleadoRepository.existsByEmail(cliente.getEmail())) {
+        if (empleadoRepository.existsByEmail(empleado.getEmail())) {
             throw new IllegalArgumentException("Ya existe un empleado con ese email");
         }
-
-       return empleadoRepository.save(cliente);
+        
+        if (empleadoRepository.existsByUsername(empleado.getUsername())) {
+        throw new IllegalArgumentException("Ya existe un empleado con ese usuario");
+        }
+        if (empleado.getPassword() == null || empleado.getPassword().length() < 6) {
+        throw new IllegalArgumentException("La contraseña debe tener al menos 6 caracteres");
+        }
+        
+       empleado.setRol(Rol.EMPLEADO);
+       empleado.setPassword(passwordEncoder.encode(empleado.getPassword()));
+       return empleadoRepository.save(empleado);
     }
      
     @Transactional(readOnly = true)
@@ -49,6 +64,8 @@ public class EmpleadoService{
         existente.setCuil(datos.getCuil());
         existente.setTelefono(datos.getTelefono());
         existente.setEmail(datos.getEmail());
+        existente.setUsername(datos.getUsername());
+        existente.setRol(datos.getRol());
         return empleadoRepository.save(existente);
     }
     
