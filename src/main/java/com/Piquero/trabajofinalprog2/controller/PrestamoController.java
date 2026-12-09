@@ -49,6 +49,15 @@ public class PrestamoController {
         return "prestamos/lista";
     }
     
+    @GetMapping("/listaPEmpleado")
+    public String listarActivos(Model model){
+        model.addAttribute(
+                "prestamos",
+                prestamoService.listarActivos()
+        );
+        return "prestamos/listaPEmpleado";
+    }
+    
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
     Prestamo prestamo = new Prestamo();

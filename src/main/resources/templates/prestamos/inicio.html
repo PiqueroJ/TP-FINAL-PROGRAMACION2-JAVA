@@ -13,8 +13,12 @@
         
         <a th:href="@{/prestamos/nuevo}">Nuevo prestamo</a>
         
-        <a th:href="@{/prestamos/lista}">Ver Prestamos</a>
-         
+         <a th:href="@{/prestamos/listaPEmpleado}">Ver Prestamos Activos</a>
+        
+    <li sec:authorize="hasRole('ADMINISTRADOR')">
+        <a th:href="@{/prestamos/lista}">Ver Prestamos Historicos</a>
+    </li>    
+        
         <a th:href="@{/}">Volver al menú principal</a>
     </body>
 </html>

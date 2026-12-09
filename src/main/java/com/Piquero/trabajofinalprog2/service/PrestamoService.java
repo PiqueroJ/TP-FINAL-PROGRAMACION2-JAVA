@@ -133,4 +133,9 @@ public Prestamo devolverPrestamo(Integer prestamoId){
         return prestamoRepository.findAll();
     }
     
+ @Transactional(readOnly = true)
+    public List<Prestamo> listarActivos() {
+        return prestamoRepository.findByEstado(EstadoPrestamo.ACTIVO);
+    }
+    
 }
