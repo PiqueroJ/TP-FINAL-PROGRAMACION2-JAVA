@@ -1,0 +1,22 @@
+:root {
+    --color-primario: #2c3e50;
+    --color-fondo: #A1978C;
+    --color-texto: #333;
+    --color-error: #c0392b;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    text-align: center;
+}
+
+th{
+     background-color: var(--color-primario);
+}
+
+login-contenedor{
+    
+    text-align: center;
+}
+
