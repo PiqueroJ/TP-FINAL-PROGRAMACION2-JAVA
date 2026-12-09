@@ -7,6 +7,7 @@ import com.Piquero.trabajofinalprog2.modelos.Prestamo;
 import com.Piquero.trabajofinalprog2.repository.ClienteRepository;
 import com.Piquero.trabajofinalprog2.repository.HerramientaRepository;
 import com.Piquero.trabajofinalprog2.repository.PrestamoRepository;
+import com.Piquero.trabajofinalprog2.utilidades.EstadoHerramientas;
 import com.Piquero.trabajofinalprog2.utilidades.EstadoPrestamo;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -77,6 +78,9 @@ public Prestamo registrarPrestamo(Prestamo prestamo){
         if (item.getCantidad() > herramienta.getCantidad()) {
             throw new IllegalArgumentException("Stock insuficiente de "
                     + herramienta.getNombre() + ": disponibles " + herramienta.getCantidad());
+        }
+        if(herramienta.getEstado() != EstadoHerramientas.DISPONIBLE){
+            throw new IllegalArgumentException("La herramienta esta de baja");
         }
 
         item.setPrestamo(prestamo);                         // vínculo hacia el préstamo

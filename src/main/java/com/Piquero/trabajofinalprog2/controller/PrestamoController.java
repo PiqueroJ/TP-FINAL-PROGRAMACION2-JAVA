@@ -28,7 +28,6 @@ public class PrestamoController {
     private final PrestamoService prestamoService;
     private final ClienteService clienteService;
     private final HerramientaService herramientaService;
-    private static final int FILAS_ITEMS = 1;
 
     public PrestamoController(PrestamoService prestamoService, ClienteService clienteService, HerramientaService herramientaService) {
         this.prestamoService = prestamoService;
@@ -96,7 +95,12 @@ public class PrestamoController {
     if (prestamo.getCliente() == null) {
         prestamo.setCliente(new Cliente());
     }
-    while (prestamo.getItems().size() < FILAS_ITEMS) {
+    for (ItemPrestamo item : prestamo.getItems()) {
+        if (item.getHerramienta() == null) {
+            item.setHerramienta(new Herramienta());
+        }
+    }
+    if (prestamo.getItems().isEmpty()) {
         ItemPrestamo item = new ItemPrestamo();
         item.setHerramienta(new Herramienta());
         prestamo.getItems().add(item);

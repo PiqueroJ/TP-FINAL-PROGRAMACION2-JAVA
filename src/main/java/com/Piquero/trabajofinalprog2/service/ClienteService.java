@@ -2,6 +2,7 @@ package com.Piquero.trabajofinalprog2.service;
 
 import com.Piquero.trabajofinalprog2.modelos.Cliente;
 import com.Piquero.trabajofinalprog2.repository.ClienteRepository;
+import com.Piquero.trabajofinalprog2.repository.PrestamoRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -10,9 +11,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class ClienteService {
     
     private final ClienteRepository clienteRepository;
-    
-     public ClienteService(ClienteRepository clienteRepository) {
+    private final PrestamoRepository prestamoRepository;
+
+    public ClienteService(ClienteRepository clienteRepository, PrestamoRepository prestamoRepository) {
         this.clienteRepository = clienteRepository;
+        this.prestamoRepository = prestamoRepository;
     }
      
     @Transactional 
@@ -56,6 +59,10 @@ public class ClienteService {
     
     @Transactional
     public void eliminarPorId(Integer id){
+        if (prestamoRepository.existsByClienteId(id)) {
+        throw new IllegalArgumentException(
+            "No se puede eliminar: el cliente tiene préstamos asociados");
+         }
        clienteRepository.delete(buscarPorId(id));
     }
  

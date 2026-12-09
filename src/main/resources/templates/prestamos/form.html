@@ -31,22 +31,71 @@
         </p>
         
         <h2>Herramientas</h2>
-        <table border="1">
-            <tr><th>Herramienta</th><th>Cantidad</th></tr>
-            <tr th:each="item, st : *{items}">
-                <td>
-                    <select th:field="*{items[__${st.index}__].herramienta.id}">
-                        <option value="">-- Ninguna --</option>
-                        <option th:each="h : ${herramientas}"
-                                th:value="${h.id}"
-                                th:text="${h.nombre + ' (disponibles: ' + h.cantidad + ')'}"></option>
-                    </select>
-                </td>
-                <td>
-                    <input type="number" th:field="*{items[__${st.index}__].cantidad}" min="1" step="1">
-                </td>
-            </tr>
-        </table>
+       <table border="1">
+    <thead>
+        <tr><th>Herramienta</th><th>Cantidad</th><th></th></tr>
+    </thead>
+    <tbody id="items">
+        <tr class="fila-item" th:each="item, st : *{items}">
+            <td>
+                <select th:field="*{items[__${st.index}__].herramienta.id}">
+                    <option value="">-- Bacio --</option>
+                    <option th:each="h : ${herramientas}"
+                            th:value="${h.id}"
+                            th:text="${h.nombre + ' (disponibles: ' + h.cantidad + ')'}"></option>
+                </select>
+            </td>
+            <td>
+                <input type="number" th:field="*{items[__${st.index}__].cantidad}" min="1" step="1">
+            </td>
+            <td><button type="button" class="quitar">Quitar</button></td>
+        </tr>
+    </tbody>
+    </table>
+
+    <p><button type="button" id="agregar-item">Agregar herramienta</button></p>
+
+    <template id="plantilla-item">
+    <tr class="fila-item">
+        <td>
+            <select name="items[#IDX#].herramienta.id">
+                <option value="">-- Ninguna --</option>
+                <option th:each="h : ${herramientas}"
+                        th:value="${h.id}"
+                        th:text="${h.nombre + ' (disponibles: ' + h.cantidad + ')'}"></option>
+            </select>
+        </td>
+        <td>
+            <input type="number" name="items[#IDX#].cantidad" min="1" step="1">
+        </td>
+        <td><button type="button" class="quitar">Quitar</button></td>
+    </tr>
+    </template>
+
+    <script>
+    (function () {
+        const cuerpo = document.getElementById('items');
+        const plantilla = document.getElementById('plantilla-item');
+
+        // Agregar una fila copiando el molde con el índice que corresponde
+        document.getElementById('agregar-item').addEventListener('click', function () {
+            const indice = cuerpo.querySelectorAll('tr.fila-item').length;
+            cuerpo.insertAdjacentHTML('beforeend',
+                plantilla.innerHTML.replaceAll('#IDX#', indice));
+        });
+
+        // Quitar una fila y volver a numerar las que quedan (0, 1, 2...)
+        cuerpo.addEventListener('click', function (e) {
+            if (!e.target.classList.contains('quitar')) return;
+            e.target.closest('tr').remove();
+            cuerpo.querySelectorAll('tr.fila-item').forEach(function (fila, i) {
+                fila.querySelectorAll('[name]').forEach(function (campo) {
+                    campo.name = campo.name.replace(/items\[\d+\]/, 'items[' + i + ']');
+                });
+            });
+        });
+      })();
+     </script>
     
         <button type="submit">Registrar préstamo</button>
         <a th:href="@{/prestamos}">Cancelar</a>

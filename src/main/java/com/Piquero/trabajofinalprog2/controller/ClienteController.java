@@ -78,7 +78,9 @@ public class ClienteController {
         try {
             clienteService.eliminarPorId(id);
             redirect.addFlashAttribute("mensaje", "Cliente eliminado");
-        } catch (DataIntegrityViolationException e) {
+        }catch (IllegalArgumentException e) {
+        redirect.addFlashAttribute("error", e.getMessage());}
+        catch (DataIntegrityViolationException e) {
             redirect.addFlashAttribute("error",
                 "No se puede eliminar: el cliente tiene préstamos asociados");
         }

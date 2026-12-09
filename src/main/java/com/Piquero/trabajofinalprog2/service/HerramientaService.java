@@ -2,6 +2,7 @@ package com.Piquero.trabajofinalprog2.service;
 
 import com.Piquero.trabajofinalprog2.modelos.Herramienta;
 import com.Piquero.trabajofinalprog2.repository.HerramientaRepository;
+import com.Piquero.trabajofinalprog2.repository.ItemRepository;
 import com.Piquero.trabajofinalprog2.utilidades.EstadoHerramientas;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -11,16 +12,16 @@ import org.springframework.transaction.annotation.Transactional;
 public class HerramientaService {
     
     private final HerramientaRepository herramientaRepository;
+    private final ItemRepository itemPrestamoRepository;
 
-    public HerramientaService(HerramientaRepository herramientaRepository) {
+    public HerramientaService(HerramientaRepository herramientaRepository, ItemRepository itemPrestamoRepository) {
         this.herramientaRepository = herramientaRepository;
+        this.itemPrestamoRepository = itemPrestamoRepository;
     }
-    
-    
+
     @Transactional 
-    public Herramienta registrar(Herramienta herramienta){
-    
-        herramienta.setEstado(EstadoHerramientas.Disponible);
+    public Herramienta registrar(Herramienta herramienta){   
+        herramienta.setEstado(EstadoHerramientas.DISPONIBLE);
         return herramientaRepository.save(herramienta);
     }
     
@@ -46,12 +47,26 @@ public class HerramientaService {
         existente.setModelo(datos.getModelo());
         existente.setPrecioDia(datos.getPrecioDia());
         existente.setCantidad(datos.getCantidad());
-        existente.setEstado(datos.getEstado());
+        return herramientaRepository.save(existente);
+    }
+    
+    @Transactional
+    public Herramienta cambiarEstado(Integer id){
+        Herramienta existente = buscarPorId(id);
+        if(existente.getEstado().equals(EstadoHerramientas.DISPONIBLE)){
+            existente.setEstado(EstadoHerramientas.DE_BAJA);
+        }else{
+            existente.setEstado(EstadoHerramientas.DISPONIBLE);
+        }
         return herramientaRepository.save(existente);
     }
     
     @Transactional
     public void eliminarPorId(Integer id){
+        if (itemPrestamoRepository.existsByHerramientaId(id)) {
+        throw new IllegalArgumentException(
+            "No se puede eliminar: la herramienta tiene préstamos asociados");
+         }
         herramientaRepository.delete(buscarPorId(id));
     }
     

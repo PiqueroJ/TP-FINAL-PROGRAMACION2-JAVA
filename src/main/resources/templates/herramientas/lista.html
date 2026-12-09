@@ -14,7 +14,7 @@
         
         <table border="1">
         <tr>
-            <th>ID</th><th>Nombre</th><th>cantidad</th><th>Descripcion</th><th>Categoria</th><th>Marca</th><th>Modelo</th><th>Precio por dia</th><th>Categoria</th><th>Estado</th>
+            <th>ID</th><th>Nombre</th><th>cantidad</th><th>Descripcion</th><th>Categoria</th><th>Marca</th><th>Modelo</th><th>Precio por dia</th><th>Categoria</th><th>Estado</th><th>Acciones</th>
         </tr>
         <tr th:each="h : ${herramientas}">
             <td th:text="${h.id}"></td>
@@ -30,6 +30,9 @@
                 <a th:href="@{/herramientas/{id}/editar(id=${h.id})}">Editar</a>
                 <form th:action="@{/herramientas/{id}/eliminar(id=${h.id})}" method="post" style="display:inline">
                     <button type="submit">Eliminar</button>
+                </form>
+                <form th:action="@{/herramientas/{id}/cambiar_estado(id=${h.id})}" method="post" style="display:inline">
+                    <button type="submit">Cambiar Estado</button>
                 </form>
             </td>
         </tr>

@@ -6,4 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PrestamoRepository extends JpaRepository<Prestamo, Integer>{
        
+    boolean existsByClienteId(Integer clienteID);
 }

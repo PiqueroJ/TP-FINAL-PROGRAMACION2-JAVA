@@ -52,6 +52,12 @@ public class HerramientaController {
         return "herramientas/form";
     }
     
+    @PostMapping("/{id}/cambiar_estado")
+    public String cambiarEstado(@PathVariable Integer id, RedirectAttributes redirect){
+        herramientaService.cambiarEstado(id);
+        return "redirect:/herramientas/lista";
+    }
+    
     @PostMapping("/guardar")
     public String guardar(@Valid @ModelAttribute Herramienta herramienta,
                           BindingResult result,
@@ -78,8 +84,10 @@ public class HerramientaController {
     public String eliminar(@PathVariable Integer id, RedirectAttributes redirect) {
         try {
             herramientaService.eliminarPorId(id);
-            redirect.addFlashAttribute("mensaje", "Herramientas eliminado");
-        } catch (DataIntegrityViolationException e) {
+            redirect.addFlashAttribute("mensaje", "Herramienta eliminada");
+        }catch (IllegalArgumentException e) {
+        redirect.addFlashAttribute("error", e.getMessage());
+        }catch (DataIntegrityViolationException e) {
             redirect.addFlashAttribute("error",
                 "No se puede eliminar: la herramienta tiene préstamos asociados");
         }

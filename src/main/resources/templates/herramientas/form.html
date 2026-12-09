@@ -48,14 +48,6 @@
         <span th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}" style="color:red"></span>
     </p>
     
-     <p>Estado:
-        <select th:field="*{estado}">
-            <option value="">-- Seleccione --</option>
-            <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option>
-        </select>
-        <span th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}" style="color:red"></span>
-    </p>
-    
     <button type="submit">Guardar</button>
     <a th:href="@{/herramientas}">Cancelar</a>
          </form>    
