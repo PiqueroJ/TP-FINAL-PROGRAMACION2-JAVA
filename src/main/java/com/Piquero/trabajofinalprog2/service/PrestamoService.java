@@ -82,6 +82,9 @@ public Prestamo registrarPrestamo(Prestamo prestamo){
         if(herramienta.getEstado() != EstadoHerramientas.DISPONIBLE){
             throw new IllegalArgumentException("La herramienta esta de baja");
         }
+        if(item.getCantidad() == herramienta.getCantidad()){
+            herramienta.setEstado(EstadoHerramientas.DE_BAJA);
+        }
 
         item.setPrestamo(prestamo);                         // vínculo hacia el préstamo
         item.setHerramienta(herramienta);                   // la real, no la del formulario
@@ -117,6 +120,9 @@ public Prestamo devolverPrestamo(Integer prestamoId){
     
     for (ItemPrestamo item : prestamo.getItems()){
         Herramienta herramienta = item.getHerramienta();
+        if(herramienta.getCantidad() == 0){
+            herramienta.setEstado(EstadoHerramientas.DISPONIBLE);
+        }
         herramienta.setCantidad(herramienta.getCantidad() + item.getCantidad());
     }
     

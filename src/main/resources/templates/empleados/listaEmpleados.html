@@ -12,9 +12,9 @@
     <p th:if="${mensaje}" th:text="${mensaje}"></p>
     <p th:if="${error}" th:text="${error}" style="color:red"></p>
 
-    <table border="1">
+    <table border="1" class="tabla-Empleados">
         <tr>
-            <th>ID</th><th>Nombre</th><th>Apellido</th><th>CUIL</th><th>Telefono</th><th>Email</th><th>Usuario</th><th>Contrasenia</th><th>Acciones</th>
+            <th>ID</th><th>Nombre</th><th>Apellido</th><th>CUIL</th><th>Telefono</th><th>Email</th><th>Usuario</th><th>Acciones</th>
         </tr>
         <tr th:each="e : ${empleados}">
             <td th:text="${e.idEmpleado}"></td>
@@ -24,7 +24,6 @@
             <td th:text="${e.telefono}"></td>
             <td th:text="${e.email}"></td>
             <td th:text="${e.username}"></td>
-            <td th:text="${e.password}"></td>
             <td>
                 <a th:href="@{/empleados/{id}/editar(id=${e.idEmpleado})}">Editar</a>
                 <form th:action="@{/empleados/{id}/eliminar(id=${e.idEmpleado})}" method="post" style="display:inline">

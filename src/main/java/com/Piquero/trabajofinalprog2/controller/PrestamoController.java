@@ -55,7 +55,7 @@ public class PrestamoController {
                 "prestamos",
                 prestamoService.listarActivos()
         );
-        return "prestamos/listaPEmpleado";
+        return "prestamos/listaPrestamosActivos";
     }
     
     @GetMapping("/nuevo")

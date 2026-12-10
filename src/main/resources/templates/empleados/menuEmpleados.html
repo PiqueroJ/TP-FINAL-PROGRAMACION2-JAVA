@@ -7,14 +7,16 @@
         <link rel="stylesheet" th:href="@{/css/estilos.css}">
     </head>
     <body>
-        <<h1>Empleados</h1>
+        <h1>Empleados</h1>
         <p th:if="${mensaje}" th:text="${mensaje}"></p>
         <p th:if="${error}" th:text="${error}" style="color:red"></p>
         
+        <main class="main-menu-Empleados">
          <a th:href="@{/empleados/nuevo}">Nuevo empleado</a>
          
          <a th:href="@{/empleados/listaEmpleados}">Ver empleados</a>
          
          <a th:href="@{/}">Volver al menú principal</a>
+        </main>
     </body>
 </html>

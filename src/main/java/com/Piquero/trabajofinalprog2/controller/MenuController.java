@@ -12,7 +12,7 @@ public class MenuController {
     
     @GetMapping
     public String inicio(Model model){
-        return "inicio";
+        return "menuPrincipal";
     }
     
     

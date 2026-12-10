@@ -12,6 +12,7 @@
         <p th:if="${mensaje}" th:text="${mensaje}"></p>
         <p th:if="${error}" th:text="${error}" style="color:red"></p>
         
+        <main class="main-menu-Prestamos">
         <a th:href="@{/prestamos/nuevo}">Nuevo prestamo</a>
         
          <a th:href="@{/prestamos/listaPEmpleado}">Ver Prestamos Activos</a>
@@ -21,5 +22,6 @@
     </li>    
         
         <a th:href="@{/}">Volver al menú principal</a>
+        </main>
     </body>
 </html>

@@ -1,8 +1,10 @@
 :root {
-    --color-primario: #2c3e50;
+    --color-primario: #2C3E50;
     --color-fondo: #A1978C;
     --color-texto: #333;
     --color-error: #c0392b;
+    --color-login-header:#786351;
+    --color-blanco: #FFFFFF;
 }
 
 body {
@@ -15,8 +17,207 @@ th{
      background-color: var(--color-primario);
 }
 
-login-contenedor{
-    
-    text-align: center;
+/*LOGIN*/
+.banner-login{
+    background-color: var(--color-login-header);
 }
 
+.login-card button {
+    width: 100%;
+    padding: 10px;
+}
+
+.login-contenedor{
+    min-height: calc(25vh - 10px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/*MENU PRINCIPAL*/
+.main-Menu-Principal{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.main-Menu-Principal a{
+    width: 200px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 15px 30px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.clientes-boton{
+ background-color: #0C0075;
+ color: var(--color-blanco);
+}
+
+.herramientas-boton{
+    background-color: #611616;
+    color: var(--color-blanco);
+}
+
+.prestamos-boton{
+    background-color: #47007A;
+    color: var(--color-blanco);
+}
+
+.empleados-boton{
+    background-color: #004D10;
+    color: var(--color-blanco);
+}
+
+/*CLIENTE*/
+.main-menu-Clientes{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.main-menu-Clientes a{
+    width: 200px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 15px 30px;
+    background-color: #0C0075;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-blanco);
+}
+
+.tabla-Clientes{
+    min-height: calc(25vh - 10px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #08007A;
+    border-color: #000000;
+    color: var(--color-texto);
+}
+
+/*EMPLEADO*/
+.main-menu-Empleados{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.main-menu-Empleados a{
+    width: 200px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 15px 30px;
+    background-color: #004D10;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-blanco);
+}
+
+.tabla-Empleados{
+    min-height: calc(25vh - 10px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0D5413;
+    border-color: #000000;
+}
+
+/*HERRAMIENTA*/
+.main-menu-Herramientas{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.main-menu-Herramientas a{
+    width: 200px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 15px 30px;
+    background-color: #611616;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-blanco);
+}
+
+.tabla-Herramientas{
+    min-height: calc(25vh - 10px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #105F78;
+    border-color: #000000;
+    color: var(--color-texto);
+}
+
+/*PRESTAMO*/
+.main-menu-Prestamos{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.main-menu-Prestamos a{
+    width: 200px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 15px 30px;
+    background-color: #47007A;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-blanco);
+}
+
+.tabla-P-Historicos{
+    min-height: calc(25vh - 10px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #105F78;
+    border-color: #000000;
+    color: var(--color-texto);
+}
+
+.tabla-P-Activos{
+    min-height: calc(25vh - 10px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #105F78;
+    border-color: #000000;
+    color: var(--color-texto);
+}
+
+.tabla-items{
+    width: auto;   
+    min-width: 400px;
+    margin: 0 auto;
+}
+
+.tabla-items td,
+.tabla-items th {
+  text-align: center;   
+}
+
+.acciones-items {
+    text-align: center;
+    margin-top: 12px;
+}

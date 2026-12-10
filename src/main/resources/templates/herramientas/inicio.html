@@ -11,10 +11,12 @@
         <p th:if="${mensaje}" th:text="${mensaje}"></p>
         <p th:if="${error}" th:text="${error}" style="color:red"></p>
         
+        <main class = "main-menu-Herramientas">
         <a th:href="@{/herramientas/nuevo}">Nueva herramienta</a>
          
          <a th:href="@{/herramientas/lista}">Ver herramientas</a>
          
          <a th:href="@{/}">Volver al menú principal</a>
+        </main>
     </body>
 </html>

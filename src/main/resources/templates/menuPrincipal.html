@@ -7,27 +7,32 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" th:href="@{/css/estilos.css}">
     </head>
-    <body>
-        <h1>Menu Inicial</h1>
+    <body class="body-Menu-Principal">
+        <header>
+        <h1>Menu Inicial</h1>    
+        </header>
+        
         <p th:if="${mensaje}" th:text="${mensaje}"></p>
         <p th:if="${error}" th:text="${error}" style="color:red"></p>
         
+        <main class="main-Menu-Principal">
         <p>Usuario: <span sec:authentication="name"></span></p>
         
         <p>Seleccione el campo que quiera revisar: </p>
         
-        <a th:href="@{/clientes}">Clientes</a>
+        <a th:href="@{/clientes}" class="clientes-boton">Clientes</a>
         
-        <a th:href="@{/herramientas}">Herramientas</a>
+        <a th:href="@{/herramientas}" class="herramientas-boton">Herramientas</a>
         
-        <a th:href="@{/prestamos}">Prestamos</a>
+        <a th:href="@{/prestamos}" class="prestamos-boton">Prestamos</a>
         
         <li sec:authorize="hasRole('ADMINISTRADOR')">
-        <a th:href="@{/empleados}">Empleados</a>
+        <a th:href="@{/empleados}" class="empleados-boton">Empleados</a>
         </li>
         
         <form th:action="@{/logout}" method="post">
         <button type="submit">Cerrar sesión</button>
         </form>
+        </main>
     </body>
 </html>
