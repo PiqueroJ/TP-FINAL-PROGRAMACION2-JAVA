@@ -8,4 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface HerramientaRepository extends JpaRepository<Herramienta, Integer>{
     
    Optional<Herramienta> findByNombreIgnoreCase(String nombre);
+   
+   List<Herramienta> findAllByOrderByCantidadTotalAsc();
 }

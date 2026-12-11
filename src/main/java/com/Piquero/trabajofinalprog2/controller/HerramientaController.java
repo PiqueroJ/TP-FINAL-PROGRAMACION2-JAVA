@@ -40,6 +40,16 @@ public class HerramientaController {
         return "herramientas/lista";
     }
     
+    @GetMapping("/listaStock")
+    public String listarStock(Model model){
+        model.addAttribute(
+                "herramientas",
+                herramientaService.listarStock()
+        );
+        return "herramientas/listaStock";
+    }
+    
+    
      @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("herramienta", new Herramienta());

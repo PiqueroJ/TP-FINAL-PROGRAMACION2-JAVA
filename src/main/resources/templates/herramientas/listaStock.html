@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html>
+    <head>
+        <title>Lista Stock</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    </head>
+    <body>
+        <h1>Lista de Stock</h1>
+        
+        <p th:if="${mensaje}" th:text="${mensaje}"></p>
+        <p th:if="${error}" th:text="${error}" style="color:red"></p>
+        
+        <table border="1" class="tabla-Stock">
+            <tr>
+            <th>Nombre</th><th>Cantidad Total</th><th>Cantidad Disponible</th><th>Cantidad Prestada</th>
+            </tr>
+        <tr th:each="h : ${herramientas}">
+        <td th:text="${h.nombre}"></td>
+        <td th:text="${h.cantidadTotal}"></td>    
+        <td th:text="${h.cantidadDisponible}"></td>
+        <td th:text="${h.cantidadPrestada}"></td>
+        </tr>
+        </table>
+        
+        <a th:href="@{/herramientas}">Volver al menu de herramientas</a>
+    </body>
+</html>

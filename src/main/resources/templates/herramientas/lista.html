@@ -15,12 +15,12 @@
         
         <table border="1" class="tabla-Herramientas">
         <tr>
-            <th>ID</th><th>Nombre</th><th>cantidad</th><th>Descripcion</th><th>Categoria</th><th>Marca</th><th>Modelo</th><th>Precio por dia</th><th>Categoria</th><th>Estado</th><th>Acciones</th>
+            <th>ID</th><th>Nombre</th><th>cantidad</th><th>Descripcion</th><th>Categoria</th><th>Marca</th><th>Modelo</th><th>Precio por dia</th><th>Categoria</th><th>Acciones</th>
         </tr>
         <tr th:each="h : ${herramientas}">
             <td th:text="${h.id}"></td>
             <td th:text="${h.nombre}"></td>
-            <td th:text="${h.cantidad}"></td>
+            <td th:text="${h.cantidadTotal}"></td>
             <td th:text="${h.descripcion}"></td>
             <td th:text="${h.marca}"></td>
             <td th:text="${h.modelo}"></td>

@@ -51,8 +51,16 @@ public class Herramienta {
     
     @NotNull
     @Min(0)
+    @Column(name = "cantidad_Total", nullable = false)
+    private Integer cantidadTotal;
+    
+    @Min(0)
     @Column(name = "cantidad_Disponible", nullable = false)
-    private Integer cantidad;
+    private Integer cantidadDisponible;
+    
+    @Min(0)
+    @Column(name = "cantidad_Prestada", nullable = false)
+    private Integer cantidadPrestada;
     
     @Enumerated(EnumType.STRING)
     @Column(name = "estado", length = 100, nullable = false)

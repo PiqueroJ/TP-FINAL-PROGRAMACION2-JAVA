@@ -5,6 +5,7 @@
     --color-error: #c0392b;
     --color-login-header:#786351;
     --color-blanco: #FFFFFF;
+    --color-negro: #000000;
 }
 
 body {
@@ -15,6 +16,18 @@ body {
 
 th{
      background-color: var(--color-primario);
+}
+
+a{
+    width: 25px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    margin: 5px;
+    padding: 5px 3px;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
 }
 
 /*LOGIN*/
@@ -99,9 +112,10 @@ th{
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #08007A;
+    background-color: #0C0075;
     border-color: #000000;
     color: var(--color-texto);
+     color: var(--color-blanco);
 }
 
 /*EMPLEADO*/
@@ -130,8 +144,9 @@ th{
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #0D5413;
+    background-color: #004D10;
     border-color: #000000;
+    color: var(--color-blanco);
 }
 
 /*HERRAMIENTA*/
@@ -160,9 +175,19 @@ th{
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #105F78;
+    background-color: #611616;
     border-color: #000000;
-    color: var(--color-texto);
+    color: var(--color-blanco);
+}
+
+.tabla-Stock{
+    min-height: calc(25vh - 10px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #611616;
+    border-color: #000000;
+    color: var(--color-blanco); 
 }
 
 /*PRESTAMO*/
@@ -191,9 +216,9 @@ th{
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #105F78;
+    background-color: #47007A;
     border-color: #000000;
-    color: var(--color-texto);
+    color: var(--color-blanco);
 }
 
 .tabla-P-Activos{
@@ -201,9 +226,9 @@ th{
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #105F78;
+    background-color: #47007A;
     border-color: #000000;
-    color: var(--color-texto);
+    color: var(--color-blanco);
 }
 
 .tabla-items{

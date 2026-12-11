@@ -22,12 +22,19 @@ public class HerramientaService {
     @Transactional 
     public Herramienta registrar(Herramienta herramienta){   
         herramienta.setEstado(EstadoHerramientas.DISPONIBLE);
+        herramienta.setCantidadDisponible(herramienta.getCantidadTotal());
+        herramienta.setCantidadPrestada(0);
         return herramientaRepository.save(herramienta);
     }
     
     @Transactional(readOnly = true)
     public List<Herramienta> listar() {
         return herramientaRepository.findAll();
+    }
+    
+    @Transactional(readOnly = true)
+    public List<Herramienta> listarStock() {
+        return herramientaRepository.findAllByOrderByCantidadTotalAsc();
     }
     
      @Transactional(readOnly = true)
@@ -46,7 +53,7 @@ public class HerramientaService {
         existente.setMarca(datos.getMarca());
         existente.setModelo(datos.getModelo());
         existente.setPrecioDia(datos.getPrecioDia());
-        existente.setCantidad(datos.getCantidad());
+        existente.setCantidadTotal(datos.getCantidadTotal());
         return herramientaRepository.save(existente);
     }
     

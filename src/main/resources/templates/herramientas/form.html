@@ -31,8 +31,8 @@
     <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" style="color:red"></span></p>
     
     <p>Cantidad:
-        <input type="number" th:field="*{cantidad}" min="0" step="1">
-        <span th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}" style="color:red"></span>
+        <input type="number" th:field="*{cantidadTotal}" min="0" step="1">
+        <span th:if="${#fields.hasErrors('cantidadTotal')}" th:errors="*{cantidadTotal}" style="color:red"></span>
     </p>
     
     <p>Precio por día:

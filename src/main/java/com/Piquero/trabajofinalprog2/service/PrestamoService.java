@@ -75,21 +75,22 @@ public Prestamo registrarPrestamo(Prestamo prestamo){
                 .orElseThrow(() -> new IllegalArgumentException(
                         "No existe la herramienta con ID " + herramientaId));
 
-        if (item.getCantidad() > herramienta.getCantidad()) {
+        if (item.getCantidad() > herramienta.getCantidadDisponible()) {
             throw new IllegalArgumentException("Stock insuficiente de "
-                    + herramienta.getNombre() + ": disponibles " + herramienta.getCantidad());
+                    + herramienta.getNombre() + ": disponibles " + herramienta.getCantidadDisponible());
         }
         if(herramienta.getEstado() != EstadoHerramientas.DISPONIBLE){
             throw new IllegalArgumentException("La herramienta esta de baja");
         }
-        if(item.getCantidad() == herramienta.getCantidad()){
+        if(item.getCantidad() == herramienta.getCantidadDisponible()){
             herramienta.setEstado(EstadoHerramientas.DE_BAJA);
         }
 
         item.setPrestamo(prestamo);                         // vínculo hacia el préstamo
         item.setHerramienta(herramienta);                   // la real, no la del formulario
         item.setPrecioPorDia(herramienta.getPrecioDia());   // copia del precio actual
-        herramienta.setCantidad(herramienta.getCantidad() - item.getCantidad());
+        herramienta.setCantidadDisponible(herramienta.getCantidadDisponible() - item.getCantidad());
+        herramienta.setCantidadPrestada(herramienta.getCantidadPrestada() + item.getCantidad());
 
         totalPorDia = totalPorDia.add(
         herramienta.getPrecioDia().multiply(BigDecimal.valueOf(item.getCantidad())));
@@ -120,10 +121,11 @@ public Prestamo devolverPrestamo(Integer prestamoId){
     
     for (ItemPrestamo item : prestamo.getItems()){
         Herramienta herramienta = item.getHerramienta();
-        if(herramienta.getCantidad() == 0){
+        if(herramienta.getCantidadDisponible() == 0){
             herramienta.setEstado(EstadoHerramientas.DISPONIBLE);
         }
-        herramienta.setCantidad(herramienta.getCantidad() + item.getCantidad());
+        herramienta.setCantidadDisponible(herramienta.getCantidadDisponible() + item.getCantidad());
+        herramienta.setCantidadPrestada(herramienta.getCantidadPrestada() - item.getCantidad());
     }
     
     // Cierre
