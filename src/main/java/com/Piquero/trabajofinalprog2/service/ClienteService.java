@@ -27,13 +27,19 @@ public class ClienteService {
         if (clienteRepository.existsByEmail(cliente.getEmail())) {
             throw new IllegalArgumentException("Ya existe un cliente con ese email");
         }
-
+       
+       cliente.setCantidadPrestamos(0);
        return clienteRepository.save(cliente);
     }
      
     @Transactional(readOnly = true)
     public List<Cliente> listar() {
         return clienteRepository.findAll();
+    }
+    
+    @Transactional(readOnly = true)
+    public List<Cliente> listarPorPrestamos() {
+        return clienteRepository.findAllByOrderByCantidadPrestamosDesc();
     }
     
     @Transactional(readOnly = true)

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Lista de Importe por Prestamo</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    </head>
+    <body>
+        <h1>Lista de Importe por Prestamo</h1>
+        
+        <table border="1" class="tabla-PreImporte">
+            <tr>
+            <th>ID</th><th>Cliente</th><th>Herramientas</th><th>Importe total</th>
+           </tr>
+            <tr th:each="p : ${prestamos}">
+            <td th:text="${p.idPrestamo}"></td>
+            <td th:text="${p.cliente.apellido + ', ' + p.cliente.nombre}"></td>
+            <td>
+                <ul>
+                    <li th:each="i : ${p.items}"
+                        th:text="${i.cantidad + ' x ' + i.herramienta.nombre}"></li>
+                </ul>
+            </td>
+            <td th:text="${'$ ' + #numbers.formatDecimal(p.importeTotal, 1, 'POINT', 2, 'COMMA')}"></td>
+            </tr>
+        </table>
+        
+        <a th:href="@{/estadisticas}">Volver al menu de estadisticas</a>
+    </body>
+</html>

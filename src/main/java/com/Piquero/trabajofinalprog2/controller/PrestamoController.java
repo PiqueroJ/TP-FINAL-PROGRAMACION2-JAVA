@@ -57,7 +57,7 @@ public class PrestamoController {
         );
         return "prestamos/listaPrestamosActivos";
     }
-    
+     
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
     Prestamo prestamo = new Prestamo();

@@ -11,4 +11,6 @@ public interface PrestamoRepository extends JpaRepository<Prestamo, Integer>{
     boolean existsByClienteId(Integer clienteID);
     
     List<Prestamo> findByEstado(EstadoPrestamo estado);
+    
+    List<Prestamo> findAllByOrderByImporteTotalDesc();
 }

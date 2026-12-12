@@ -18,6 +18,11 @@ th{
      background-color: var(--color-primario);
 }
 
+li{
+     width: 100%;
+    padding: 10px;
+}
+
 a{
     width: 25px;
     box-sizing: border-box;
@@ -83,6 +88,11 @@ a{
 
 .empleados-boton{
     background-color: #004D10;
+    color: var(--color-blanco);
+}
+
+.estadisticas-boton{
+    background-color: #8F6700;
     color: var(--color-blanco);
 }
 
@@ -245,4 +255,56 @@ a{
 .acciones-items {
     text-align: center;
     margin-top: 12px;
+}
+
+/*Estadisticas*/
+
+.main-menu-Estadisticas{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.main-menu-Estadisticas a{
+    width: 200px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 15px 30px;
+    background-color: #8F6700;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-blanco);
+}
+
+.tabla-CliePrestamos{
+    min-height: calc(25vh - 10px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #8F6700;
+    border-color: #000000;
+    color: var(--color-blanco);
+}
+
+.tabla-HerPrestamos{
+    min-height: calc(25vh - 10px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #8F6700;
+    border-color: #000000;
+    color: var(--color-blanco);
+}
+
+.tabla-PreImporte{
+    min-height: calc(25vh - 10px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #8F6700;
+    border-color: #000000;
+    color: var(--color-blanco);
 }

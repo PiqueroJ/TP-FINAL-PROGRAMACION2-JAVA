@@ -10,4 +10,6 @@ public interface HerramientaRepository extends JpaRepository<Herramienta, Intege
    Optional<Herramienta> findByNombreIgnoreCase(String nombre);
    
    List<Herramienta> findAllByOrderByCantidadTotalAsc();
+   
+   List<Herramienta> findAllByOrderByCantidadPrestamosDesc();
 }

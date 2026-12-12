@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Lista de Prestamos por Herramienta</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    </head>
+    <body>
+        <h1>Lista de Prestamos por Herramienta</h1>
+        
+        <table border="1" class="tabla-HerPrestamos">
+            <tr>
+            <th>ID</th><th>Nombre</th><th>Cantidad de Prestamos</th>
+            </tr>
+            <tr th:each="h : ${herramientas}">
+            <td th:text="${h.id}"></td>
+            <td th:text="${h.nombre}"></td>
+            <td th:text="${h.cantidadPrestamos}"></td>
+            </tr>
+        </table>
+        
+        <a th:href="@{/estadisticas}">Volver al menu de estadisticas</a>
+    </body>
+</html>

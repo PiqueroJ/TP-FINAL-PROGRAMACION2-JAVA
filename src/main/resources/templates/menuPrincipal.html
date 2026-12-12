@@ -30,6 +30,10 @@
         <a th:href="@{/empleados}" class="empleados-boton">Empleados</a>
         </li>
         
+        <li sec:authorize="hasRole('ADMINISTRADOR')">
+        <a th:href="@{/estadisticas}" class="estadisticas-boton">Estadisticas</a>
+        </li>
+        
         <form th:action="@{/logout}" method="post">
         <button type="submit">Cerrar sesión</button>
         </form>

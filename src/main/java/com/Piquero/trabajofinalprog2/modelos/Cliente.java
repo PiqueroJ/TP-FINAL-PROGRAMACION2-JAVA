@@ -2,6 +2,7 @@ package com.Piquero.trabajofinalprog2.modelos;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -47,5 +48,9 @@ public class Cliente{
     @NotBlank
     @Column(name = "tipo_cliente", length = 100, nullable = false)
     private String tipoCliente;
+    
+    @Min(0)
+    @Column(name = "cantidad_prestamos", nullable = false)
+    private Integer cantidadPrestamos;
     
 }

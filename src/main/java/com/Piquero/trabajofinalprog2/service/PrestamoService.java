@@ -44,6 +44,8 @@ public Prestamo registrarPrestamo(Prestamo prestamo){
     
     prestamo.setCliente(cliente);
     
+    cliente.setCantidadPrestamos(cliente.getCantidadPrestamos() + 1);
+    
     if (prestamo.getFechaPrestamo() == null) {
         prestamo.setFechaPrestamo(LocalDate.now());
     }
@@ -91,6 +93,7 @@ public Prestamo registrarPrestamo(Prestamo prestamo){
         item.setPrecioPorDia(herramienta.getPrecioDia());   // copia del precio actual
         herramienta.setCantidadDisponible(herramienta.getCantidadDisponible() - item.getCantidad());
         herramienta.setCantidadPrestada(herramienta.getCantidadPrestada() + item.getCantidad());
+        herramienta.setCantidadPrestamos(herramienta.getCantidadPrestamos() + 1);
 
         totalPorDia = totalPorDia.add(
         herramienta.getPrecioDia().multiply(BigDecimal.valueOf(item.getCantidad())));
@@ -146,4 +149,8 @@ public Prestamo devolverPrestamo(Integer prestamoId){
         return prestamoRepository.findByEstado(EstadoPrestamo.ACTIVO);
     }
     
+    @Transactional(readOnly = true)
+    public List<Prestamo> listarPorImporte() {
+        return prestamoRepository.findAllByOrderByImporteTotalDesc();
+    }
 }

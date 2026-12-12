@@ -49,7 +49,7 @@ public class HerramientaController {
         return "herramientas/listaStock";
     }
     
-    
+
      @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("herramienta", new Herramienta());

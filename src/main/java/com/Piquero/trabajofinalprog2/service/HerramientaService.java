@@ -24,6 +24,7 @@ public class HerramientaService {
         herramienta.setEstado(EstadoHerramientas.DISPONIBLE);
         herramienta.setCantidadDisponible(herramienta.getCantidadTotal());
         herramienta.setCantidadPrestada(0);
+        herramienta.setCantidadPrestamos(0);
         return herramientaRepository.save(herramienta);
     }
     
@@ -35,6 +36,11 @@ public class HerramientaService {
     @Transactional(readOnly = true)
     public List<Herramienta> listarStock() {
         return herramientaRepository.findAllByOrderByCantidadTotalAsc();
+    }
+    
+    @Transactional(readOnly = true)
+    public List<Herramienta> listarPorPrestamos() {
+        return herramientaRepository.findAllByOrderByCantidadPrestamosDesc();
     }
     
      @Transactional(readOnly = true)
