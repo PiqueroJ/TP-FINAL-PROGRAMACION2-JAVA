@@ -46,7 +46,7 @@ public class EmpleadoService{
      
     @Transactional(readOnly = true)
     public List<Empleado> listar() {
-        return empleadoRepository.findAll();
+        return empleadoRepository.findByRol(Rol.EMPLEADO);
     }
     
     @Transactional(readOnly = true)
