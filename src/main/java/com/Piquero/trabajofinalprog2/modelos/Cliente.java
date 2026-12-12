@@ -1,9 +1,11 @@
 package com.Piquero.trabajofinalprog2.modelos;
 
+import com.Piquero.trabajofinalprog2.utilidades.TipoCliente;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -45,9 +47,10 @@ public class Cliente{
     @Column(name = "direccion", length = 150)
     private String direccion;
     
-    @NotBlank
+    @NotNull
+    @Enumerated(EnumType.STRING)
     @Column(name = "tipo_cliente", length = 100, nullable = false)
-    private String tipoCliente;
+    private TipoCliente tipoCliente;
     
     @Min(0)
     @Column(name = "cantidad_prestamos", nullable = false)

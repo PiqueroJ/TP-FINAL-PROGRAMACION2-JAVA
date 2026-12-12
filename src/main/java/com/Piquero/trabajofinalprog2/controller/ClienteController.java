@@ -2,6 +2,7 @@ package com.Piquero.trabajofinalprog2.controller;
 
 import com.Piquero.trabajofinalprog2.modelos.Cliente;
 import com.Piquero.trabajofinalprog2.service.ClienteService;
+import com.Piquero.trabajofinalprog2.utilidades.TipoCliente;
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
@@ -85,6 +86,11 @@ public class ClienteController {
                 "No se puede eliminar: el cliente tiene préstamos asociados");
         }
         return "redirect:/clientes/listaClientes";
+    }
+    
+    @ModelAttribute("tipos")
+    public TipoCliente[] tipos(){
+       return TipoCliente.values();
     }
     
 }

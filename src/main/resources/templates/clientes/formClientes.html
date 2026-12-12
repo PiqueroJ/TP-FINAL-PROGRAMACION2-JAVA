@@ -29,9 +29,16 @@
        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:red"></span></p>
     
     <p>Dirección: <input type="text" th:field="*{direccion}"></p>
-    <p>Tipo de cliente: <input type="text" th:field="*{tipoCliente}">
-       <span th:if="${#fields.hasErrors('tipoCliente')}" th:errors="*{tipoCliente}" style="color:red"></span></p>
-
+    
+    <p>Tipo de Cliente: 
+        <select th:field="*{tipoCliente}">
+            <option value="">-- Seleccione --</option>
+            <option th:each="t : ${tipos}"
+                    th:value="${t}"
+                    th:text="${t}"></option>
+        </select>
+        <span th:if="${#fields.hasErrors('tipoCliente')}" th:errors="*{tipoCliente}" style="color:red"></span>
+    </p>
     <button type="submit">Guardar</button>
     <a th:href="@{/clientes}">Cancelar</a>
   </form>
