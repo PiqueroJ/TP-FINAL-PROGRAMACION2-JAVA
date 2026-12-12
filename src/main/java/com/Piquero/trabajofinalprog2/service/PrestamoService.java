@@ -149,6 +149,11 @@ public Prestamo devolverPrestamo(Integer prestamoId){
         return prestamoRepository.findByEstado(EstadoPrestamo.ACTIVO);
     }
     
+ @Transactional(readOnly = true)
+    public List<Prestamo> listarDevueltos() {
+        return prestamoRepository.findByEstado(EstadoPrestamo.DEVUELTO);
+    }
+    
     @Transactional(readOnly = true)
     public List<Prestamo> listarPorImporte() {
         return prestamoRepository.findAllByOrderByImporteTotalDesc();

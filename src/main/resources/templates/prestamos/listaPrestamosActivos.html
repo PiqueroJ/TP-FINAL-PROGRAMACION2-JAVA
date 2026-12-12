@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <html>
     <head>
-        <title>Lista de Empleado</title>
+        <title>Lista de Prestamos Activos</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" th:href="@{/css/estilos.css}">
@@ -15,7 +15,7 @@
         
         <table border="1" class="tabla-P-Activos">
         <tr>
-            <th>ID</th><th>Cliente</th><th>Herramientas</th><th>Fecha de inicio</th><th>Dias</th><th>Devolucion prevista</th><th>Devolucion Real</th><th>importe total</th><th>Estado</th><th>Acciones</th>
+            <th>ID</th><th>Cliente</th><th>Herramientas</th><th>Fecha de inicio</th><th>Dias</th><th>Devolucion prevista</th><th>Devolucion Real</th><th>Importe total</th><th>Estado</th><th>Acciones</th>
         </tr>
         <tr th:each="p : ${prestamos}">
             <td th:text="${p.idPrestamo}"></td>

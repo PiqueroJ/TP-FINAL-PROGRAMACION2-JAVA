@@ -241,6 +241,16 @@ a{
     color: var(--color-blanco);
 }
 
+.tabla-P-Devueltos{
+    min-height: calc(25vh - 10px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #47007A;
+    border-color: #000000;
+    color: var(--color-blanco);
+}
+
 .tabla-items{
     width: auto;   
     min-width: 400px;

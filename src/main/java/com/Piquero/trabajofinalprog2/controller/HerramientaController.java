@@ -28,16 +28,16 @@ public class HerramientaController {
     
      @GetMapping
     public String inicio(Model model){
-        return "herramientas/inicio";
+        return "herramientas/menuHerramientas";
     }
     
-    @GetMapping("/lista")
+    @GetMapping("/listaHerramientas")
     public String listar(Model model){
         model.addAttribute(
                 "herramientas",
                 herramientaService.listar()
         );
-        return "herramientas/lista";
+        return "herramientas/listaHerramientas";
     }
     
     @GetMapping("/listaStock")
@@ -53,19 +53,19 @@ public class HerramientaController {
      @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("herramienta", new Herramienta());
-        return "herramientas/form";
+        return "herramientas/formHerramientas";
     }
     
     @GetMapping("/{id}/editar")
     public String editar(@PathVariable Integer id, Model model) {
         model.addAttribute("herramienta", herramientaService.buscarPorId(id));
-        return "herramientas/form";
+        return "herramientas/formHerramientas";
     }
     
     @PostMapping("/{id}/cambiar_estado")
     public String cambiarEstado(@PathVariable Integer id, RedirectAttributes redirect){
         herramientaService.cambiarEstado(id);
-        return "redirect:/herramientas/lista";
+        return "redirect:/herramientas/listaHerramientas";
     }
     
     @PostMapping("/guardar")
@@ -74,7 +74,7 @@ public class HerramientaController {
                           RedirectAttributes redirect){
         
         if(result.hasErrors()){
-            return "herramientas/form";
+            return "herramientas/formHerramientas";
         }
         try{
             if(herramienta.getId() == null){
@@ -84,7 +84,7 @@ public class HerramientaController {
             }
         }catch (IllegalArgumentException e) {
             result.reject("error", e.getMessage()); 
-            return "herramientas/form";
+            return "herramientas/formHerramientas";
         }
         redirect.addFlashAttribute("mensaje", "Herramienta guardada correctamente");
         return "redirect:/herramientas";
@@ -101,7 +101,7 @@ public class HerramientaController {
             redirect.addFlashAttribute("error",
                 "No se puede eliminar: la herramienta tiene préstamos asociados");
         }
-        return "redirect:/herramientas/lista";
+        return "redirect:/herramientas/listaHerramientas";
     }
     
     @ModelAttribute("categorias")

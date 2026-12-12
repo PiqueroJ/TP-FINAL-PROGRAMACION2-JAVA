@@ -27,7 +27,7 @@ public class ClienteController {
     
     @GetMapping
     public String inicio(Model model){
-        return "clientes/inicio";
+        return "clientes/menuClientes";
     }
             
             
@@ -37,19 +37,19 @@ public class ClienteController {
                 "clientes",
                 clienteService.listar()
         );
-        return "clientes/lista";
+        return "clientes/listaClientes";
     }
     
      @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("cliente", new Cliente());
-        return "clientes/form";
+        return "clientes/formClientes";
     }
     
     @GetMapping("/{id}/editar")
     public String editar(@PathVariable Integer id, Model model) {
         model.addAttribute("cliente", clienteService.buscarPorId(id));
-        return "clientes/form";
+        return "clientes/formClientes";
     }
     
     @PostMapping("/guardar")
@@ -57,7 +57,7 @@ public class ClienteController {
                           BindingResult result,
                           RedirectAttributes redirect) {
         if (result.hasErrors()) {
-            return "clientes/form";
+            return "clientes/formClientes";
         }
         try {
             if (cliente.getId() == null) {
@@ -67,7 +67,7 @@ public class ClienteController {
             }
         } catch (IllegalArgumentException e) {
             result.reject("error", e.getMessage());   // error de negocio (duplicados)
-            return "clientes/form";
+            return "clientes/formClientes";
         }
         redirect.addFlashAttribute("mensaje", "Cliente guardado correctamente");
         return "redirect:/clientes";
@@ -84,7 +84,7 @@ public class ClienteController {
             redirect.addFlashAttribute("error",
                 "No se puede eliminar: el cliente tiene préstamos asociados");
         }
-        return "redirect:/clientes/lista";
+        return "redirect:/clientes/listaClientes";
     }
     
 }

@@ -37,25 +37,34 @@ public class PrestamoController {
 
      @GetMapping
     public String inicio(Model model){
-        return "prestamos/inicio";
+        return "prestamos/menuPrestamos";
     }
     
-    @GetMapping("/lista")
-    public String listar(Model model){
+    @GetMapping("/listaPrestamosHistoricos")
+    public String listarHistoricos(Model model){
         model.addAttribute(
                 "prestamos",
                 prestamoService.listar()
         );
-        return "prestamos/lista";
+        return "prestamos/listaPrestamosHistoricos";
     }
     
-    @GetMapping("/listaPEmpleado")
+    @GetMapping("/listaPrestamosActivos")
     public String listarActivos(Model model){
         model.addAttribute(
                 "prestamos",
                 prestamoService.listarActivos()
         );
         return "prestamos/listaPrestamosActivos";
+    }
+    
+    @GetMapping("/listaPrestamosDevueltos")
+    public String listarDevueltos(Model model){
+        model.addAttribute(
+                "prestamos",
+                prestamoService.listarDevueltos()
+        );
+        return "prestamos/listaPrestamosDevueltos";
     }
      
     @GetMapping("/nuevo")
@@ -64,7 +73,7 @@ public class PrestamoController {
     prestamo.setFechaPrestamo(LocalDate.now());
     prepararFormulario(prestamo);
     model.addAttribute("prestamo", prestamo);
-    return "prestamos/form";
+    return "prestamos/formPrestamos";
     }
     
     @PostMapping("/guardar")
@@ -86,7 +95,7 @@ public class PrestamoController {
     }
 
     prepararFormulario(prestamo);
-    return "prestamos/form";
+    return "prestamos/formPrestamos";
     }
     
     @PostMapping("/{id}/devolver")
@@ -97,7 +106,7 @@ public class PrestamoController {
     } catch (IllegalArgumentException e) {
         redirect.addFlashAttribute("error", e.getMessage());
     }
-    return "redirect:/prestamos/lista";
+    return "redirect:/prestamos/listaPrestamosActivos";
     }
     
     private void prepararFormulario(Prestamo prestamo) {
