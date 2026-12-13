@@ -18,7 +18,7 @@
         
         <table border="1" class="tabla-P-Activos">
         <tr>
-            <th>ID</th><th>Cliente</th><th>Herramientas</th><th>Fecha de inicio</th><th>Dias</th><th>Devolucion prevista</th><th>Devolucion Real</th><th>Importe total</th><th>Estado</th><th>Acciones</th>
+            <th>ID</th><th>Cliente</th><th>Herramientas</th><th>Fecha de inicio</th><th>Dias</th><th>Devolucion prevista</th><th>Importe total</th><th>Estado</th><th>Acciones</th>
         </tr>
         <tr th:each="p : ${prestamos}">
             <td th:text="${p.idPrestamo}"></td>
@@ -32,7 +32,6 @@
             <td th:text="${#temporals.format(p.fechaPrestamo, 'dd/MM/yyyy')}"></td>
             <td th:text="${p.cantidadDias}"></td>
             <td th:text="${#temporals.format(p.fechaPrevista, 'dd/MM/yyyy')}"></td>
-            <td th:text="${p.fechaReal != null} ? ${#temporals.format(p.fechaReal, 'dd/MM/yyyy')} : '-'"></td>
             <td th:text="${'$ ' + #numbers.formatDecimal(p.importeTotal, 1, 'POINT', 2, 'COMMA')}"></td>
             <td th:text="${p.estado}"></td>
             <td>

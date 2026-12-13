@@ -17,13 +17,14 @@
 
     <table border="1" class="tabla-Clientes">
         <tr>
-            <th>ID</th><th>Nombre</th><th>Apellido</th><th>CUIL</th><th>Email</th><th>Tipo</th><th>Acciones</th>
+            <th>ID</th><th>Nombre</th><th>Apellido</th><th>CUIL</th><th>Telefono</th><th>Email</th><th>Tipo</th><th>Acciones</th>
         </tr>
         <tr th:each="c : ${clientes}">
             <td th:text="${c.id}"></td>
             <td th:text="${c.nombre}"></td>
             <td th:text="${c.apellido}"></td>
             <td th:text="${c.cuil}"></td>
+            <td th:text="${c.telefono}"></td>
             <td th:text="${c.email}"></td>
             <td th:text="${c.tipoCliente}"></td>
             <td>
