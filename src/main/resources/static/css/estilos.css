@@ -53,6 +53,12 @@ a{
 }
 
 /*MENU PRINCIPAL*/
+
+.header-Menu-Principal{
+    font: calibri;
+    background-color: var(--color-login-header);
+}
+
 .main-Menu-Principal{
     display: flex;
     flex-direction: column;
@@ -97,6 +103,13 @@ a{
 }
 
 /*CLIENTE*/
+
+.header-Clientes{
+    color: var(--color-blanco);
+    font: calibri;
+    background-color: #0C0075;
+}
+
 .main-menu-Clientes{
     display: flex;
     flex-direction: column;
@@ -129,6 +142,13 @@ a{
 }
 
 /*EMPLEADO*/
+
+.header-Empleados{
+    color: var(--color-blanco);
+    font: calibri;
+    background-color: #004D10;
+}
+
 .main-menu-Empleados{
     display: flex;
     flex-direction: column;
@@ -160,6 +180,13 @@ a{
 }
 
 /*HERRAMIENTA*/
+
+.header-Herramientas{
+    color: var(--color-blanco);
+    font: calibri;
+    background-color: #611616;
+}
+
 .main-menu-Herramientas{
     display: flex;
     flex-direction: column;
@@ -201,6 +228,13 @@ a{
 }
 
 /*PRESTAMO*/
+
+.header-Prestamos{
+    color: var(--color-blanco);
+    font: calibri;
+    background-color: #47007A;
+}
+
 .main-menu-Prestamos{
     display: flex;
     flex-direction: column;
@@ -268,6 +302,12 @@ a{
 }
 
 /*Estadisticas*/
+
+.header-Estadisticas{
+   color: var(--color-blanco);
+   font: calibri;
+   background-color: #8F6700; 
+}
 
 .main-menu-Estadisticas{
     display: flex;

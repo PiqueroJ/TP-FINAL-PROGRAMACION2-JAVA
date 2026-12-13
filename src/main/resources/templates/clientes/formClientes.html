@@ -4,8 +4,11 @@
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body>
-  <h1>Cliente</h1>
-
+    
+        <header class="header-Clientes">
+        <h1>Nuevo Cliente</h1>
+        </header>
+    
     <form th:action="@{/clientes/guardar}" th:object="${cliente}" method="post">
     <input type="hidden" th:field="*{id}">
 

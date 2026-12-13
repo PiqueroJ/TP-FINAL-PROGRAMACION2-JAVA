@@ -8,7 +8,12 @@
         <link rel="stylesheet" th:href="@{/css/estilos.css}">
     </head>
     <body>
+        <header class="header-Estadisticas">
         <h1>Estadisticas</h1>
+        </header>
+        
+        <p th:if="${mensaje}" th:text="${mensaje}"></p>
+        <p th:if="${error}" th:text="${error}" style="color:red"></p>
         
         <main class="main-menu-Estadisticas">
           

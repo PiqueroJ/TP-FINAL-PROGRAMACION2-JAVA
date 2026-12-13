@@ -6,7 +6,11 @@
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body>
-    <h1>Lista de clientes</h1>
+    
+        <header class="header-Clientes">
+        <h1>Lista de clientes</h1>
+        </header>
+    
 
     <p th:if="${mensaje}" th:text="${mensaje}"></p>
     <p th:if="${error}" th:text="${error}" style="color:red"></p>

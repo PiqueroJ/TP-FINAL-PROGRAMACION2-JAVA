@@ -8,17 +8,19 @@
         <link rel="stylesheet" th:href="@{/css/estilos.css}">
     </head>
     <body class="body-Menu-Principal">
-        <header>
-        <h1>Menu Inicial</h1>    
+        
+        <header class="header-Menu-Principal">
+        <h1><< Bienvenido >></h1> 
+        
+        <p>Usuario: <span sec:authentication="name"></span></p>
+        
+        <p>Seleccione el campo que quiera revisar: </p>
         </header>
         
         <p th:if="${mensaje}" th:text="${mensaje}"></p>
         <p th:if="${error}" th:text="${error}" style="color:red"></p>
         
         <main class="main-Menu-Principal">
-        <p>Usuario: <span sec:authentication="name"></span></p>
-        
-        <p>Seleccione el campo que quiera revisar: </p>
         
         <a th:href="@{/clientes}" class="clientes-boton">Clientes</a>
         

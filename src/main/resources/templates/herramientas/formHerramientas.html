@@ -5,7 +5,10 @@
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
     <body>
-        <h1>Herramienta</h1>
+        
+        <header class="header-Herramientas">
+        <h1>Nueva Herramienta</h1>  
+        </header>
         
     <form th:action="@{/herramientas/guardar}" th:object="${herramienta}" method="post">
     <input type="hidden" th:field="*{id}">
